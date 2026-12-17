@@ -8,7 +8,7 @@ export const profile = {
   linkedin: 'https://www.linkedin.com/in/samuel-van-der-hoeven-6a4a77251/',
   github: 'https://github.com/Dwalok',
   /** Chemin du PDF dans public/. Vide : les boutons CV sont masqués. */
-  cv: '',
+  cv: '/CV_Samuel_Van_Der_Hoeven.pdf',
   languages: 'Français natif · Anglais professionnel B2',
 };
 
@@ -69,7 +69,7 @@ export const skills = [
 
 export const experience = [
   {
-    period: "2026 — aujourd'hui",
+    period: "Mars 2026 — aujourd'hui",
     title: 'Directeur Parc & Sécurité informatique',
     org: 'Moonrise Education · Paris',
     text: "Pilotage du parc informatique et de la sécurité, fusion des systèmes d'information de plusieurs écoles : gouvernance, accès, support, documentation et outillage interne.",
@@ -77,7 +77,7 @@ export const experience = [
   },
   {
     period: '2025',
-    title: 'Consultant cyberdéfense',
+    title: 'Consultant cyberdéfense (stage)',
     org: 'CGI · Toulouse',
     text: "Analyse de risques EBIOS RM sur un système critique, audit SSI (ISO 27001, NIST CSF, recommandations ANSSI), scripts d'automatisation pour fiabiliser la gestion des accès.",
   },
