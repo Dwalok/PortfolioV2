@@ -17,6 +17,6 @@ npm run preview
 - Projets : un fichier Markdown par projet dans `src/content/projects/`
   (frontmatter : titre, résumé, stack, facts, liens, galerie ; `order` pour l'ordre, `featured` pour la mise en avant)
 - Images : `public/img/` (WebP)
-- CV : `public/CV_Samuel_Van_Der_Hoeven.pdf`
+- CV : déposer le PDF dans `public/` et renseigner `cv` dans `src/data/profile.ts` (vide = boutons masqués)
 
 Les valeurs YAML contenant des virgules doivent être entre guillemets.

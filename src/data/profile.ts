@@ -4,10 +4,11 @@ export const profile = {
   company: 'Moonrise Education',
   location: 'Paris',
   email: 'samuelvdh531@gmail.com',
-  site: 'https://www.samuelvanderhoeven.fr',
+  site: 'https://samuelvanderhoeven.fr',
   linkedin: 'https://www.linkedin.com/in/samuel-van-der-hoeven-6a4a77251/',
   github: 'https://github.com/Dwalok',
-  cv: '/CV_Samuel_Van_Der_Hoeven.pdf',
+  /** Chemin du PDF dans public/. Vide : les boutons CV sont masqués. */
+  cv: '',
   languages: 'Français natif · Anglais professionnel B2',
 };
 

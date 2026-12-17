@@ -6,7 +6,7 @@ year: Depuis 2023
 order: 3
 featured: true
 cover: /img/server.webp
-coverAlt: Serveurs du homelab
+coverAlt: Illustration d'une baie de serveurs
 hue: 205
 stack: [Unraid, ZFS, Docker, Portainer, Nginx Proxy Manager, Pi-hole, Uptime Kuma, WireGuard, Cloudflare]
 facts:
@@ -15,9 +15,8 @@ facts:
   - { label: NAS, value: "Boîtier imprimé en 3D · Ryzen 5 5600G · 32 Go · 4 HDD + 2 SSD · 18 To" }
   - { label: Machines, value: "NAS Unraid, serveur applicatif, 2 Raspberry Pi" }
 gallery:
-  - { src: /img/nas.webp, alt: "Boîtier du NAS imprimé en 3D" }
-  - { src: /img/nas1.webp, alt: "Intérieur du NAS, câblage et ventilation" }
-  - { src: /img/nas2.webp, alt: "Modélisation 3D du boîtier" }
+  - { src: /img/nas1.webp, alt: "Modèle 3D du boîtier du NAS, avec ses grilles de ventilation" }
+  - { src: /img/nas2.webp, alt: "Modèle 3D de l'intérieur : carte mère, disques et ventilation" }
 ---
 
 ## Le projet
@@ -50,4 +49,4 @@ Exposition Internet minimale : les services restent internes par défaut, l'acc�
 
 ## Prochaines étapes
 
-Généraliser la sauvegarde (aujourd'hui le point faible), ajouter Fail2Ban / CrowdSec, et un VPN de secours hébergé hors du réseau domestique.
+Étendre les sauvegardes à l'ensemble des services, ajouter Fail2Ban / CrowdSec, et un VPN de secours hébergé hors du réseau domestique.

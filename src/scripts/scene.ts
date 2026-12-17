@@ -146,7 +146,7 @@ export function initScene(canvas: HTMLCanvasElement, zone: Element = canvas) {
   const mouseTarget = new Vector2(10, 10);
   let morph = 0;
   let morphTarget = 0;
-  let visible = true;
+  let inView = true;
   let raf = 0;
 
   function resize() {
@@ -158,6 +158,8 @@ export function initScene(canvas: HTMLCanvasElement, zone: Element = canvas) {
     // keep the globe framed on narrow screens
     camera.position.z = w < h ? 9.5 : 7;
     camera.updateProjectionMatrix();
+    // resizing clears the canvas: redraw when no loop is running
+    if (reduce) renderer.render(scene, camera);
   }
 
   function onScroll() {
@@ -183,7 +185,8 @@ export function initScene(canvas: HTMLCanvasElement, zone: Element = canvas) {
     points.position.y = -morph * 0.4;
 
     renderer.render(scene, camera);
-    if (!reduce && visible) raf = requestAnimationFrame(frame);
+    raf = 0;
+    if (!reduce && inView && !document.hidden) raf = requestAnimationFrame(frame);
   }
 
   resize();
@@ -193,21 +196,15 @@ export function initScene(canvas: HTMLCanvasElement, zone: Element = canvas) {
   window.addEventListener('pointermove', onPointer, { passive: true });
 
   // stop rendering once the hero is far off-screen or the tab is hidden
+  const resume = () => {
+    if (!reduce && inView && !document.hidden && !raf) raf = requestAnimationFrame(frame);
+  };
   const io = new IntersectionObserver(([entry]) => {
-    const was = visible;
-    visible = entry.isIntersecting && !document.hidden;
-    if (visible && !was && !reduce) raf = requestAnimationFrame(frame);
+    inView = entry.isIntersecting;
+    resume();
   });
   io.observe(zone);
-  document.addEventListener('visibilitychange', () => {
-    if (document.hidden) {
-      visible = false;
-      cancelAnimationFrame(raf);
-    } else {
-      visible = true;
-      if (!reduce) raf = requestAnimationFrame(frame);
-    }
-  });
+  document.addEventListener('visibilitychange', resume);
 
   frame();
   canvas.classList.add('is-ready');

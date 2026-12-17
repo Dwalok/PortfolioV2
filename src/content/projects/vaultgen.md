@@ -26,7 +26,7 @@ VaultGen est une application web légère et responsive pour améliorer l'hygiè
 
 - **Générateur** : longueur ajustable, minuscules, majuscules, chiffres, caractères spéciaux.
 - **Analyse** : entropie estimée, composition, retour visuel compréhensible (pas juste « faible / fort »).
-- **Mots de passe courants** : comparaison avec la liste [Common-Credentials](https://github.com/BrandonW6000/Common-Credentials) et alerte en cas de correspondance.
+- **Mots de passe courants** : comparaison avec la liste Common-Credentials et alerte en cas de correspondance.
 
 ## Pistes pour une V2
 

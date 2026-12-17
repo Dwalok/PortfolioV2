@@ -55,7 +55,7 @@ const pad = (n: number) => String(n).padStart(2, '0');
             </div>
           </div>
         </div>
-        <a class="scroll-cue mono" href="#profil" aria-label="Défiler vers le profil">
+        <a class="scroll-cue mono" href="#profil" aria-label="Scroll : défiler vers le profil">
           <span>Scroll</span><span class="scroll-cue__bar"></span>
         </a>
       </section>
@@ -63,7 +63,7 @@ const pad = (n: number) => String(n).padStart(2, '0');
       <!-- ================= PROFIL ================= -->
       <section class="section profil" id="profil">
         <div class="shell">
-          <p class="section-label mono"><span class="index">01</span> Profil</p>
+          <h2 class="section-label mono"><span class="index">01</span> Profil</h2>
           <p class="manifesto" data-scrub>
             Je pilote des systèmes d'information <em class="serif">lisibles, résilients</em> et réellement exploitables.
             Comprendre le besoin, fiabiliser l'existant, documenter, et livrer des solutions qui tiennent dans le temps.
@@ -72,7 +72,7 @@ const pad = (n: number) => String(n).padStart(2, '0');
           <div class="profil__grid">
             <figure class="portrait" data-reveal data-cursor="Bonjour">
               <div class="portrait__frame">
-                <img src="/img/Sujet.webp" alt={`Portrait de ${profile.name}`} width="1336" height="1967" data-parallax="0.06" />
+                <img src="/img/Sujet.webp" alt={`Portrait de ${profile.name}`} width="1000" height="1472" loading="lazy" decoding="async" data-parallax="0.06" />
               </div>
               <figcaption class="mono">
                 <span>{profile.location}</span>
@@ -312,7 +312,7 @@ const pad = (n: number) => String(n).padStart(2, '0');
           <ul class="contact__links" data-reveal>
             <li><a href={profile.linkedin} target="_blank" rel="noopener">LinkedIn <span>↗</span></a></li>
             <li><a href={profile.github} target="_blank" rel="noopener">GitHub <span>↗</span></a></li>
-            <li><a href={profile.cv} download>CV (PDF) <span>↓</span></a></li>
+            {profile.cv && <li><a href={profile.cv} download>CV (PDF) <span>↓</span></a></li>}
           </ul>
         </div>
       </div>
@@ -328,7 +328,9 @@ const pad = (n: number) => String(n).padStart(2, '0');
     const fade = () => {
       const r = zone.getBoundingClientRect();
       const o = Math.max(0, Math.min(1, (r.bottom - innerHeight * 0.2) / (innerHeight * 0.6)));
-      canvas.style.setProperty('--o', String(o));
+      // dim the particles once text sits on top of them
+      const dim = 1 - 0.5 * Math.min(1, scrollY / innerHeight);
+      canvas.style.setProperty('--o', String(o * dim));
     };
     fade();
     addEventListener('scroll', fade, { passive: true });
@@ -524,7 +526,8 @@ const pad = (n: number) => String(n).padStart(2, '0');
   .portrait figcaption {
     display: flex;
     justify-content: space-between;
-    gap: 12px;
+    flex-wrap: wrap;
+    gap: 4px 12px;
     margin-top: 14px;
     color: var(--dim);
     font-size: 11px;
@@ -1062,7 +1065,7 @@ const pad = (n: number) => String(n).padStart(2, '0');
     .metrics {
       grid-template-columns: 1fr 1fr;
     }
-    .metric:nth-child(3) {
+    .metric + .metric:nth-child(3) {
       padding-left: 0;
       border-left: 0;
     }

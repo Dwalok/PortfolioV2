@@ -1,7 +1,7 @@
 import { defineConfig } from 'astro/config';
 
 export default defineConfig({
-  site: 'https://www.samuelvanderhoeven.fr',
+  site: 'https://samuelvanderhoeven.fr',
   trailingSlash: 'ignore',
   build: { format: 'directory' },
 });

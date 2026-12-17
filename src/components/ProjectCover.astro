@@ -1,5 +1,6 @@
 ---
 import type { CollectionEntry } from 'astro:content';
+import { imageSize } from '../data/images';
 
 interface Props {
   project: CollectionEntry<'projects'>;
@@ -16,6 +17,7 @@ const vt = `cover-${project.id}`;
     <img
       src={cover}
       alt={coverAlt ?? title}
+      {...imageSize(cover)}
       loading={eager ? 'eager' : 'lazy'}
       decoding="async"
       style={`view-transition-name: ${vt}`}

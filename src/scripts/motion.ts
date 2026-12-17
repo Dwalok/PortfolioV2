@@ -41,7 +41,7 @@ document.addEventListener('keydown', (e) => {
   if (e.key === 'Escape') setMenu(false);
 });
 
-document.querySelectorAll<HTMLAnchorElement>('a[href^="#"]').forEach((a) => {
+document.querySelectorAll<HTMLAnchorElement>('a[href^="#"]:not(.skip)').forEach((a) => {
   a.addEventListener('click', (e) => {
     const id = a.getAttribute('href')!;
     const el = id === '#' ? document.body : document.querySelector(id);
@@ -216,6 +216,11 @@ if (finePointer && !reduce) {
     window.addEventListener('pointermove', (e) => {
       pos.x = e.clientX;
       pos.y = e.clientY;
+      if (!cursor.classList.contains('is-live')) {
+        ringPos.x = pos.x;
+        ringPos.y = pos.y;
+        cursor.classList.add('is-live');
+      }
       dot.style.transform = `translate(${pos.x}px, ${pos.y}px) translate(-50%,-50%)`;
     });
     gsap.ticker.add(() => {

@@ -2,6 +2,7 @@
 import { getCollection, render, type CollectionEntry } from 'astro:content';
 import Base from '../../layouts/Base.astro';
 import ProjectCover from '../../components/ProjectCover.astro';
+import { imageSize } from '../../data/images';
 
 export async function getStaticPaths() {
   const projects = (await getCollection('projects')).sort((a, b) => a.data.order - b.data.order);
@@ -76,9 +77,9 @@ const { Content } = await render(project);
       data.gallery.length > 0 && (
         <section class="shell gallery" aria-label="Galerie">
           {data.gallery.map((g) => (
-            <figure class="gallery__item" data-reveal>
+            <figure class="gallery__item" style={`max-width: ${Math.round((imageSize(g.src).width ?? 1600) * 1.2)}px`} data-reveal>
               <div class="gallery__frame" data-tilt="3">
-                <img src={g.src} alt={g.alt} loading="lazy" decoding="async" />
+                <img src={g.src} alt={g.alt} {...imageSize(g.src)} loading="lazy" decoding="async" />
               </div>
               <figcaption class="mono">{g.alt}</figcaption>
             </figure>
@@ -134,6 +135,7 @@ const { Content } = await render(project);
   .project__title {
     font-size: clamp(64px, 14vw, 220px);
     line-height: 0.86;
+    padding-bottom: 0.1em;
     letter-spacing: -0.06em;
     font-weight: 500;
     margin-left: -0.04em;
